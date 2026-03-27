@@ -1,0 +1,5 @@
+node_modules/
+speedbun.db
+uploads/
+*.log
+.env

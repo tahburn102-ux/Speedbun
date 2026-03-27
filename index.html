@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Speed Bun — Premium Used Cars, Birmingham</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --blue:#5B9BBF;--blue-dark:#3d7a9e;--blue-deep:#1a4d6b;
+  --blue-pale:#daeef7;--blue-light:#7ab8d4;
+  --bg:#eef3f7;--bg2:#e2ecf4;--grey-mid:#c4d6e4;
+  --text:#0d2233;--text-muted:#6a8a9e;--white:#ffffff;
+  --nav-h:60px;--shadow:0 8px 32px rgba(26,77,107,0.13);
+}
+html,body{height:100%;overflow:hidden;font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text)}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--grey-mid);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:var(--nav-h);display:flex;align-items:center;padding:0 36px;background:rgba(238,243,247,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(91,155,191,0.14)}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;flex-shrink:0}
+.nav-logo img{width:42px;height:42px;object-fit:contain;border-radius:50%}
+.nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:900;font-style:italic;color:var(--blue-deep);letter-spacing:0.04em}
+.nav-tabs{display:flex;gap:32px;margin:0 auto}
+.nav-tab{background:none;border:none;font-family:'Barlow',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;padding:4px 0;transition:color 0.2s;position:relative}
+.nav-tab:hover,.nav-tab.active{color:var(--text)}
+.nav-tab.active::after{content:'';position:absolute;bottom:-5px;left:0;right:0;height:2px;background:var(--blue);border-radius:1px}
+.nav-right{display:flex;align-items:center;gap:9px;cursor:pointer;flex-shrink:0}
+.nav-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;transition:transform 0.2s}
+.nav-right:hover .nav-avatar{transform:scale(1.08)}
+.nav-acct-lbl{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted)}
+.nav-acct-lbl.admin{color:var(--blue-dark)}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-direction:column;gap:5px;margin-left:12px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all 0.25s}
+.mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(238,243,247,0.98);backdrop-filter:blur(12px);z-index:499;border-bottom:1px solid rgba(91,155,191,0.15);padding:16px 24px 20px;flex-direction:column;gap:0}
+.mobile-menu.open{display:flex}
+.mobile-menu .nav-tab{font-size:13px;padding:13px 0;border-bottom:1px solid rgba(91,155,191,0.1);text-align:left}
+.mobile-menu .nav-tab:last-child{border-bottom:none}
+
+/* ── SOCIAL SIDEBAR ── */
+.social-bar{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:400;display:flex;flex-direction:column;gap:14px}
+.social-bar a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.85);border:1.5px solid rgba(91,155,191,0.25);color:var(--blue-dark);text-decoration:none;transition:background 0.2s,color 0.2s,transform 0.2s,box-shadow 0.2s;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(26,77,107,0.10)}
+.social-bar a:hover{background:var(--blue);color:#fff;transform:scale(1.12);box-shadow:0 4px 16px rgba(26,77,107,0.22)}
+.social-bar svg{width:20px;height:20px;fill:currentColor}
+
+/* ── PAGE SYSTEM ── */
+.page-wrap{position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;overflow:hidden}
+.page{position:absolute;inset:0;overflow-y:auto;display:none;background:var(--bg);flex-direction:column}
+.page.active{display:flex}
+.page>.site-footer{margin-top:auto}
+
+/* ── HERO ── */
+.home-hero{position:relative;height:calc(100vh - var(--nav-h));max-height:calc(100vh - var(--nav-h));min-height:480px;background:var(--bg);overflow:hidden;perspective:1200px}
+.hero-stage{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.hero-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:none}
+.hero-slide.current{opacity:1;pointer-events:auto}
+.hero-text-block{position:absolute;top:12%;left:5%;right:5%;height:45%;z-index:1;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden}
+.hero-make{display:block;font-family:'Barlow Condensed',sans-serif;font-size:clamp(14px,2vw,28px);font-weight:700;letter-spacing:0.38em;text-transform:uppercase;color:rgba(26,77,107,0.55);line-height:1;margin-bottom:0.15em;overflow:hidden;flex-shrink:0}
+.hero-make-inner{display:block}
+.hero-make-inner.exit-up{animation:textExitUp 0.38s cubic-bezier(0.55,0,1,0.45) forwards}
+.hero-make-inner.enter-down{animation:textEnterDown 0.38s cubic-bezier(0,0.55,0.45,1) 0.05s both;opacity:0}
+.hero-bg-text{display:block;font-family:'Barlow Condensed',sans-serif;font-size:18vw;font-weight:900;letter-spacing:-0.03em;text-transform:uppercase;color:rgba(26,77,107,0.11);line-height:0.82;overflow:hidden;width:90vw;white-space:nowrap;max-width:100%;flex-shrink:0}
+.hero-bg-text-inner{display:inline-block;max-width:90vw;overflow:visible}
+.hero-bg-text-inner.exit-up{animation:textExitUp 0.42s cubic-bezier(0.55,0,1,0.45) forwards}
+.hero-bg-text-inner.enter-down{animation:textEnterDown 0.42s cubic-bezier(0,0.55,0.45,1) 0.05s both;opacity:0}
+@keyframes textExitUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-120%);opacity:0}}
+@keyframes textEnterDown{from{transform:translateY(120%);opacity:0}to{transform:translateY(0);opacity:1}}
+.hero-car-box{position:absolute;left:5%;right:5%;top:30%;bottom:16%;z-index:2;overflow:visible;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.hero-car{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 16px 32px rgba(26,77,107,0.15));cursor:pointer;pointer-events:auto;transition:transform 0.35s cubic-bezier(0.34,1.4,0.64,1);transform-origin:center bottom;display:block}
+.hero-car:hover{transform:scale(1.025) translateY(-4px)}
+.hero-car.slide-in-right{animation:carInRight 0.55s cubic-bezier(0.22,1,0.36,1) forwards}
+.hero-car.slide-in-left{animation:carInLeft 0.55s cubic-bezier(0.22,1,0.36,1) forwards}
+.hero-car.slide-out-left{animation:carOutLeft 0.38s cubic-bezier(0.55,0,1,0.45) forwards}
+.hero-car.slide-out-right{animation:carOutRight 0.38s cubic-bezier(0.55,0,1,0.45) forwards}
+@keyframes carInRight{from{transform:translateX(120%) scale(0.9);opacity:0}to{transform:translateX(0) scale(1);opacity:1}}
+@keyframes carInLeft{from{transform:translateX(-120%) scale(0.9);opacity:0}to{transform:translateX(0) scale(1);opacity:1}}
+@keyframes carOutLeft{from{transform:translateX(0);opacity:1}to{transform:translateX(-120%) scale(0.9);opacity:0}}
+@keyframes carOutRight{from{transform:translateX(0);opacity:1}to{transform:translateX(120%) scale(0.9);opacity:0}}
+
+/* Hero controls */
+.hero-controls{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:20px}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:rgba(26,77,107,0.25);cursor:pointer;transition:background 0.2s,transform 0.2s}
+.hero-dot.active{background:var(--blue);transform:scale(1.4)}
+.hero-nav{background:rgba(255,255,255,0.7);border:1.5px solid rgba(91,155,191,0.3);color:var(--blue-deep);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s,transform 0.15s;backdrop-filter:blur(8px)}
+.hero-nav:hover{background:var(--blue);color:#fff;transform:scale(1.1)}
+#heroCtas{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:14px;white-space:nowrap}
+#heroCtas.hidden{display:none}
+.btn-fill{background:var(--blue-deep);color:#fff;border:none;border-radius:10px;padding:12px 28px;font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:background 0.2s,transform 0.15s}
+.btn-fill:hover{background:var(--blue);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--blue-deep);border:2px solid var(--blue-deep);border-radius:10px;padding:11px 24px;font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{background:var(--blue-deep);color:#fff;transform:translateY(-2px)}
+
+/* Gallery panel */
+.gallery-panel{position:absolute;bottom:0;left:0;right:0;z-index:8;background:rgba(238,243,247,0.96);backdrop-filter:blur(12px);padding:16px 24px 20px;border-top:1px solid rgba(91,155,191,0.2);transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.25,0.8,0.25,1)}
+.gallery-panel.open{transform:translateY(0)}
+.gp-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.gp-thumb{flex:0 0 120px;height:80px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color 0.2s,transform 0.2s}
+.gp-thumb:hover{border-color:var(--blue);transform:scale(1.04)}
+.gp-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:1000;display:none;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lb-img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px}
+.lb-close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:28px;cursor:pointer;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:32px;cursor:pointer;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lb-prev{left:20px}.lb-next{right:20px}
+
+/* ── FEATURED SECTION ── */
+.section-wrap{padding:48px 80px}
+.section-tag{font-size:10px;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.section-heading{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,4.5vw,52px);font-weight:900;font-style:italic;color:var(--blue-deep);margin-bottom:16px;line-height:1.15}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.feat-card{background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.feat-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(26,77,107,0.18)}
+.feat-img{height:180px;overflow:hidden}
+.feat-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.feat-card:hover .feat-img img{transform:scale(1.06)}
+.feat-body{padding:16px 18px 18px}
+.feat-name{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--blue-deep);margin-bottom:6px}
+.feat-meta{display:flex;gap:12px;font-size:12px;color:var(--text-muted);margin-bottom:8px}
+.feat-price{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--blue)}
+
+/* ── SOLD GALLERY ── */
+.sold-section{padding:48px 80px;background:var(--bg2)}
+.sold-carousel-wrap{position:relative;margin-top:24px;overflow:hidden}
+.sold-carousel-track{display:flex;gap:20px;transition:transform 0.4s cubic-bezier(0.25,0.8,0.25,1)}
+.sold-card{flex:0 0 280px;border-radius:16px;overflow:hidden;position:relative;box-shadow:var(--shadow);background:#fff}
+.sold-card-img{width:100%;height:180px;object-fit:cover;display:block;filter:grayscale(30%)}
+.sold-stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;color:rgba(220,30,30,0.92);border:5px solid rgba(220,30,30,0.92);border-radius:8px;padding:2px 14px;letter-spacing:0.08em;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,0.18);white-space:nowrap;line-height:1}
+.sold-card-body{padding:12px 16px 14px}
+.sold-card-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--blue-deep)}
+.sold-card-year{font-size:12px;color:var(--text-muted);margin-top:2px}
+.sold-nav-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.sold-nav-btn{background:var(--blue-deep);color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s,transform 0.15s}
+.sold-nav-btn:hover{background:var(--blue);transform:scale(1.1)}
+.sold-nav-btn:disabled{background:#ccc;cursor:default;transform:none}
+.sold-dots{display:flex;gap:6px;align-items:center}
+.sold-dot{width:7px;height:7px;border-radius:50%;background:rgba(26,77,107,0.2);cursor:pointer;transition:background 0.2s,transform 0.2s}
+.sold-dot.active{background:var(--blue);transform:scale(1.35)}
+.sold-empty{text-align:center;padding:40px;color:var(--text-muted);font-size:14px}
+
+/* ── ABOUT ── */
+.about-section{background:var(--blue-deep);color:#fff;padding:64px 80px;position:relative;overflow:visible}
+.about-section::before{content:'';position:absolute;right:-120px;top:-120px;width:400px;height:400px;border-radius:50%;background:rgba(91,155,191,0.08);pointer-events:none}
+.about-inner{max-width:960px;margin:0 auto;position:relative;z-index:1}
+.about-text{font-size:15px;color:rgba(255,255,255,0.7);line-height:1.9;max-width:740px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.stat-card{background:rgba(255,255,255,0.07);border-radius:14px;padding:22px;text-align:center;transition:transform 0.3s,background 0.3s;cursor:default}
+.stat-card:hover{transform:translateY(-4px);background:rgba(255,255,255,0.12)}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:var(--blue-light);line-height:1}
+.stat-lbl{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:6px}
+
+/* ── REVIEWS ── */
+.reviews-section{padding:64px 80px;background:var(--bg)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.review-card{background:#fff;border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.review-stars{color:#f5a623;font-size:16px;margin-bottom:10px}
+.review-text{font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:14px}
+.review-name{font-weight:700;font-size:13px;color:var(--blue-deep)}
+
+/* ── SHOWROOM ── */
+.showroom-header{padding:32px 80px 0;display:flex;align-items:center;justify-content:space-between}
+.car-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;padding:24px 80px 48px}
+.cc{background:#fff;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.cc:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 60px rgba(26,77,107,0.2)}
+.cc-img-wrap{position:relative;height:200px;overflow:hidden;background:var(--bg2)}
+.cc-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.cc:hover .cc-img-wrap img{transform:scale(1.06)}
+.cc-img-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.85);border:none;color:var(--blue-deep);width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s}
+.cc:hover .cc-img-nav{opacity:1}
+.cc-img-prev{left:8px}.cc-img-next{right:8px}
+.cc-photo-badge{position:absolute;bottom:8px;right:8px;background:rgba(26,77,107,0.7);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;backdrop-filter:blur(4px)}
+.cc-body{padding:16px 18px 18px}
+.cc-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--blue-deep);margin-bottom:6px}
+.cc-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);margin-bottom:8px}
+.cc-price{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--blue)}
+
+/* ── DETAIL PAGE ── */
+.det-back-bar{display:flex;align-items:center;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid rgba(26,77,107,0.08);position:sticky;top:0;z-index:10}
+.det-back{background:none;border:none;color:var(--blue-deep);font-size:22px;cursor:pointer;padding:4px 8px;border-radius:6px;transition:background 0.2s}
+.det-back:hover{background:var(--blue-pale)}
+.det-car-name{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--blue-deep);flex:1}
+.det-price-tag{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--blue)}
+.det-scroll-body{flex:1;overflow-y:auto}
+.det-main-layout{display:grid;grid-template-columns:1fr 320px;grid-template-rows:auto auto;min-height:0}
+.det-hero-area{grid-column:1;grid-row:1;position:relative;min-height:300px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:32px 40px 0}
+.det-hero-bg-text{position:absolute;font-family:'Barlow Condensed',sans-serif;font-size:14vw;font-weight:900;color:rgba(26,77,107,0.07);text-transform:uppercase;white-space:nowrap;pointer-events:none;user-select:none;line-height:1;top:50%;left:50%;transform:translate(-50%,-50%)}
+.det-hero-car-img{position:relative;z-index:1;max-height:320px;max-width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(26,77,107,0.18));transition:opacity 0.3s}
+.det-hero-overlay-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 0.45s;z-index:2;pointer-events:none}
+.det-hero-overlay-img.visible{opacity:1;pointer-events:auto}
+.det-hero-overlay-gradient{position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(to top,rgba(10,20,35,0.6) 0%,transparent 100%);z-index:3;opacity:0;transition:opacity 0.45s;pointer-events:none}
+.det-hero-overlay-gradient.visible{opacity:1}
+.det-hero-area.overlay-active .det-hero-bg-text{opacity:0}
+.det-hero-area.overlay-active .det-hero-car-img{opacity:0}
+.det-overlay-close{position:absolute;top:14px;right:14px;width:36px;height:36px;background:rgba(255,255,255,0.2);border:1.5px solid rgba(255,255,255,0.4);border-radius:50%;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;opacity:0;transition:opacity 0.3s,background 0.2s;backdrop-filter:blur(6px);pointer-events:none}
+.det-hero-area.overlay-active .det-overlay-close{opacity:1;pointer-events:auto}
+.det-overlay-close:hover{background:rgba(255,255,255,0.35)}
+.det-carousel-area{background:#fff;padding:16px 20px 20px;border-top:1px solid rgba(26,77,107,0.07)}
+.det-carousel-track-wrap{position:relative;overflow:hidden;border-radius:10px}
+.det-carousel-track{display:flex;gap:10px;transition:transform 0.4s cubic-bezier(.25,.8,.25,1)}
+.det-carousel-slide{flex:0 0 calc(33.33% - 7px);aspect-ratio:4/3;border-radius:10px;overflow:hidden;cursor:pointer;border:2.5px solid transparent;transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.det-carousel-slide.active{border-color:var(--blue);box-shadow:0 4px 16px rgba(26,77,107,0.2)}
+.det-carousel-slide:hover:not(.active){transform:scale(1.03);box-shadow:0 4px 16px rgba(0,0,0,0.12)}
+.det-carousel-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.det-carousel-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+.det-car-nav-btn{background:var(--blue-deep);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s,transform 0.15s;flex-shrink:0}
+.det-car-nav-btn:hover{background:var(--blue);transform:scale(1.1)}
+.det-car-nav-btn:disabled{background:#ccc;cursor:default;transform:none}
+.det-carousel-dots{display:flex;gap:6px;align-items:center}
+.det-car-dot{width:7px;height:7px;border-radius:50%;background:rgba(26,77,107,0.2);cursor:pointer;transition:background 0.2s,transform 0.2s}
+.det-car-dot.active{background:var(--blue);transform:scale(1.35)}
+.det-specs-panel{grid-column:2;grid-row:1/3;background:#fff;padding:24px 20px;border-left:1px solid rgba(26,77,107,0.08);display:flex;flex-direction:column;gap:0;overflow-y:auto}
+.det-specs-panel-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.14em;color:var(--text-muted);text-transform:uppercase;margin-bottom:14px}
+.det-spec-row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(26,77,107,0.06);font-size:13px}
+.det-spec-lbl{color:var(--text-muted);font-weight:500}
+.det-spec-val{color:var(--blue-deep);font-weight:700;text-align:right;max-width:55%}
+.det-price-panel{margin-top:16px;padding-top:14px;border-top:2px solid rgba(26,77,107,0.10)}
+.det-price-panel-label{font-size:10px;color:var(--text-muted);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px}
+.det-price-panel-val{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,3vw,34px);font-weight:900;color:var(--blue-deep)}
+.det-enquire-btn{display:block;width:100%;margin-top:14px;padding:13px;background:var(--blue-deep);color:#fff;border:none;border-radius:10px;font-family:'Barlow',sans-serif;font-weight:700;font-size:14px;cursor:pointer;text-align:center;transition:background 0.2s,transform 0.15s}
+.det-enquire-btn:hover{background:var(--blue);transform:translateY(-1px)}
+.det-side-socials{margin-top:20px;padding-top:16px;border-top:1px solid rgba(26,77,107,0.08);display:flex;flex-direction:column;gap:8px}
+.det-side-social-lbl{font-size:10px;font-weight:700;letter-spacing:0.12em;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px}
+.det-side-soc-btn{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;text-decoration:none;color:#fff;transition:opacity 0.2s,transform 0.15s}
+.det-side-soc-btn:hover{opacity:0.88;transform:translateY(-1px)}
+.det-side-soc-btn svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+.det-side-soc-btn.fb{background:#1877F2}
+.det-side-soc-btn.at{background:#f96702}
+.det-side-soc-btn.wa{background:#25D366}
+.det-side-soc-btn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.det-side-soc-btn.tt{background:#010101}
+.det-desc-section{background:#fff;padding:28px 32px 40px;border-top:1px solid rgba(26,77,107,0.07)}
+.det-desc-section-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--blue-deep);margin-bottom:12px}
+.det-desc-text{font-size:14px;line-height:1.85;color:var(--text-muted);margin-bottom:24px;max-width:720px}
+.det-desc-enquire-btn{display:inline-block;padding:13px 36px;background:var(--blue-deep);color:#fff;border:none;border-radius:10px;font-family:'Barlow',sans-serif;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;transition:background 0.2s,transform 0.15s}
+.det-desc-enquire-btn:hover{background:var(--blue);transform:translateY(-1px)}
+@media(max-width:860px){
+  .det-main-layout{grid-template-columns:1fr}
+  .det-hero-area{min-height:240px;padding:24px 16px 0}
+  .det-specs-panel{grid-column:1;grid-row:auto;border-left:none;border-top:1px solid rgba(26,77,107,0.08);padding:20px 16px;overflow-y:visible}
+  .det-carousel-area{grid-column:1;padding:12px 12px 16px}
+  .det-carousel-slide{flex:0 0 calc(50% - 5px)}
+  .det-desc-section{padding:20px 16px 32px}
+}
+
+/* ── ENQUIRY PAGE ── */
+.enquiry-wrap{max-width:680px;margin:0 auto;padding:48px 24px}
+.enq-title{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;font-style:italic;color:var(--blue-deep);margin-bottom:6px}
+.enq-sub{font-size:14px;color:var(--text-muted);margin-bottom:32px}
+.enq-form{display:flex;flex-direction:column;gap:16px}
+.enq-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mf{display:flex;flex-direction:column;gap:6px}
+.mf label{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted)}
+.mf input,.mf select,.mf textarea{padding:11px 14px;border:1.5px solid var(--grey-mid);border-radius:10px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--text);background:#fff;transition:border-color 0.2s,box-shadow 0.2s;outline:none}
+.mf input:focus,.mf select:focus,.mf textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,155,191,0.15)}
+.mf textarea{resize:vertical;min-height:100px}
+.enq-submit{background:var(--blue-deep);color:#fff;border:none;border-radius:10px;padding:14px;font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:background 0.2s,transform 0.15s}
+.enq-submit:hover{background:var(--blue);transform:translateY(-2px)}
+.enq-success{display:none;text-align:center;padding:32px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+.enq-success-icon{font-size:48px;margin-bottom:12px}
+.enq-success-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--blue-deep);margin-bottom:8px}
+.enq-success-text{font-size:14px;color:var(--text-muted)}
+
+/* ── CONTACT PAGE ── */
+.contact-wrap{max-width:960px;margin:0 auto;padding:48px 24px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}
+.contact-card{background:#fff;border-radius:16px;padding:28px;box-shadow:var(--shadow)}
+.contact-card-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--blue-deep);margin-bottom:16px}
+.contact-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;font-size:14px;color:var(--text-muted)}
+.contact-item svg{width:18px;height:18px;fill:var(--blue);flex-shrink:0;margin-top:1px}
+
+/* ── ADMIN BAR ── */
+.admin-bar{position:fixed;bottom:0;left:0;right:0;z-index:600;background:var(--blue-deep);color:#fff;padding:10px 24px;display:none;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-bar.show{display:flex}
+.a-badge{background:rgba(255,255,255,0.2);border-radius:6px;padding:3px 10px;font-size:10px;font-weight:800;letter-spacing:0.15em;text-transform:uppercase}
+.a-btn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;border-radius:8px;padding:7px 14px;font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:background 0.2s}
+.a-btn:hover{background:rgba(255,255,255,0.28)}
+.a-btn.active{background:rgba(255,255,255,0.3);border-color:rgba(255,255,255,0.5)}
+.a-logout{margin-left:auto;background:rgba(220,50,50,0.3);border:1px solid rgba(220,50,50,0.5);color:#fff;border-radius:8px;padding:7px 14px;font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:background 0.2s}
+.a-logout:hover{background:rgba(220,50,50,0.5)}
+
+/* ── MODALS ── */
+.mbg{position:fixed;inset:0;background:rgba(10,20,35,0.6);z-index:700;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.mbg.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:32px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 24px 80px rgba(0,0,0,0.25)}
+.modal-wide{max-width:680px}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--blue-deep);margin-bottom:4px}
+.modal-sub{font-size:13px;color:var(--text-muted);margin-bottom:24px}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--text-muted);width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background 0.2s}
+.modal-close:hover{background:var(--bg)}
+.modal-form{display:flex;flex-direction:column;gap:14px}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modal-actions{display:flex;gap:10px;margin-top:8px}
+.modal-actions .btn-fill{flex:1;padding:13px}
+.modal-actions .btn-outline{flex:1;padding:12px}
+.err-msg{color:#e74c3c;font-size:12px;font-weight:600;display:none;margin-top:4px}
+
+/* Sold modal image picker */
+.sold-img-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.sold-img-opt{aspect-ratio:4/3;border-radius:8px;overflow:hidden;cursor:pointer;border:3px solid transparent;transition:border-color 0.2s,transform 0.2s}
+.sold-img-opt:hover{transform:scale(1.03)}
+.sold-img-opt.selected{border-color:var(--blue)}
+.sold-img-opt img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ── FOOTER ── */
+.site-footer{background:var(--blue-deep);color:rgba(255,255,255,0.5);padding:28px 80px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;font-style:italic;color:#fff;letter-spacing:0.04em}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.55s cubic-bezier(0.22,1,0.36,1),transform 0.55s cubic-bezier(0.22,1,0.36,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .section-wrap,.sold-section,.about-section,.reviews-section{padding:40px 40px}
+  .showroom-header{padding:24px 40px 0}
+  .car-grid{padding:20px 40px 40px}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .about-stats{grid-template-columns:repeat(2,1fr)}
+  .reviews-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  nav{padding:0 16px}
+  .nav-tabs{display:none}
+  .nav-burger{display:flex}
+  .social-bar{display:none}
+  .section-wrap,.sold-section,.about-section,.reviews-section{padding:32px 20px}
+  .showroom-header{padding:20px 20px 0}
+  .car-grid{padding:16px 20px 32px;grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .enq-row{grid-template-columns:1fr}
+  .site-footer{padding:20px;flex-direction:column;gap:8px;text-align:center}
+  #heroCtas{flex-direction:column;gap:10px;bottom:12%}
+  .sold-card{flex:0 0 220px}
+}
+@media(max-width:480px){
+  .det-carousel-slide{flex:0 0 calc(50% - 5px)}
+  .det-hero-area{min-height:200px;padding:16px 12px 0}
+  .det-back-bar{padding:8px 12px}
+  .det-car-name{font-size:14px}
+  .det-price-tag{font-size:16px}
+}
+
+/* Upload processing indicator */
+.upload-processing{display:none;text-align:center;padding:12px;color:var(--text-muted);font-size:13px}
+.hero-preview{max-width:100%;max-height:120px;object-fit:contain;border-radius:8px;display:none;margin-top:8px}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" onclick="goHome();return false" href="#">
+    <img src="data:image/png;base64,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" alt="SpeedBun">
+    <span class="nav-logo-text">SpeedBun</span>
+  </a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="t-home" onclick="goHome()">Home</button>
+    <button class="nav-tab" id="t-showroom" onclick="goPage('showroom')">Showroom</button>
+    <button class="nav-tab" id="t-sold" onclick="goPage('sold')">Sold</button>
+    <button class="nav-tab" id="t-enquiry" onclick="goPage('enquiry')">Enquiry</button>
+    <button class="nav-tab" id="t-contact" onclick="goPage('contact')">Contact</button>
+  </div>
+  <div class="nav-right" onclick="openLogin()">
+    <div class="nav-avatar" id="navAv">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </div>
+    <span class="nav-acct-lbl" id="navLbl">My Account</span>
+  </div>
+  <button class="nav-burger" id="navBurger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="nav-tab" onclick="goHome();closeMobileMenu()">Home</button>
+  <button class="nav-tab" onclick="goPage('showroom');closeMobileMenu()">Showroom</button>
+  <button class="nav-tab" onclick="goPage('sold');closeMobileMenu()">Sold</button>
+  <button class="nav-tab" onclick="goPage('enquiry');closeMobileMenu()">Enquiry</button>
+  <button class="nav-tab" onclick="goPage('contact');closeMobileMenu()">Contact</button>
+</div>
+
+<!-- SOCIAL SIDEBAR -->
+<div class="social-bar" id="socialBar">
+  <a id="sbFb" href="#" target="_blank" rel="noopener" title="Facebook">
+    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </a>
+  <a id="sbAt" href="#" target="_blank" rel="noopener" title="AutoTrader">
+    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+  </a>
+  <a id="sbWa" href="#" target="_blank" rel="noopener" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </a>
+  <a id="sbIg" href="#" target="_blank" rel="noopener" title="Instagram">
+    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+  </a>
+  <a id="sbTt" href="#" target="_blank" rel="noopener" title="TikTok">
+    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+  </a>
+</div>
+
+<!-- PAGE WRAP -->
+<div class="page-wrap">
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <!-- Hero -->
+    <div class="home-hero" id="homeHero">
+      <div class="hero-stage" id="heroStage"></div>
+      <div id="heroCtas">
+        <button class="btn-fill" id="heroViewBtn" onclick="openCurrentDetail()">View Car</button>
+        <button class="btn-outline" onclick="toggleGallery()">Gallery</button>
+      </div>
+      <div class="gallery-panel" id="galleryPanel">
+        <div class="gp-row" id="gpRow"></div>
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn-outline" style="font-size:12px;padding:8px 20px" onclick="closeGallery()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured -->
+    <div class="section-wrap">
+      <div class="section-tag">Featured Stock</div>
+      <div class="section-heading" id="swSub">Handpicked Vehicles</div>
+      <div class="feat-grid" id="featuredGrid"></div>
+    </div>
+
+    <!-- Sold Gallery -->
+    <div class="sold-section" id="soldSectionHome">
+      <div class="section-tag">Recently Sold</div>
+      <div class="section-heading">Sold Vehicles</div>
+      <div id="soldCarouselHome"></div>
+    </div>
+
+    <!-- About -->
+    <div class="about-section">
+      <div class="about-inner">
+        <div class="section-tag">About Us</div>
+        <div class="section-heading" id="aboutHeading">Birmingham's Premier Used Car Dealer</div>
+        <p class="about-text" id="aboutText">Speed Bun is Birmingham's most trusted independent used car dealer. We specialise in premium, low-mileage vehicles that have been carefully inspected and prepared to the highest standard. Every car comes with a full history check, professional valet, and our personal guarantee of quality.</p>
+        <div class="about-stats">
+          <div class="stat-card reveal">
+            <div class="stat-num" id="statCars">200+</div>
+            <div class="stat-lbl">Cars Sold</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-num" id="statCustomers">500+</div>
+            <div class="stat-lbl">Happy Customers</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-num" id="statYears">10+</div>
+            <div class="stat-lbl">Years Experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="reviews-section">
+      <div class="section-tag">Reviews</div>
+      <div class="section-heading" id="reviewsHeading">What Our Customers Say</div>
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" id="rev1text">"Absolutely brilliant service from start to finish. Found my dream car at a great price and the whole process was smooth and stress-free."</p>
+          <div class="review-name" id="rev1name">— James T., Birmingham</div>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" id="rev2text">"SpeedBun went above and beyond. The car was exactly as described, immaculately presented, and the team were incredibly helpful throughout."</p>
+          <div class="review-name" id="rev2name">— Sarah M., Solihull</div>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" id="rev3text">"Best car buying experience I've ever had. Transparent, honest, and genuinely passionate about their cars. Highly recommended!"</p>
+          <div class="review-name" id="rev3name">— Mohammed A., Coventry</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <span class="footer-logo">SpeedBun</span>
+      <span>© 2024 Speed Bun Ltd. Birmingham, UK. All rights reserved.</span>
+    </footer>
+  </div>
+
+  <!-- SHOWROOM PAGE -->
+  <div class="page" id="page-showroom">
+    <div class="showroom-header">
+      <div>
+        <div class="section-tag">Our Stock</div>
+        <div class="section-heading">Current Showroom</div>
+      </div>
+    </div>
+    <div class="car-grid" id="carGrid"></div>
+    <footer class="site-footer">
+      <span class="footer-logo">SpeedBun</span>
+      <span>© 2024 Speed Bun Ltd. Birmingham, UK.</span>
+    </footer>
+  </div>
+
+  <!-- SOLD PAGE -->
+  <div class="page" id="page-sold">
+    <div class="section-wrap">
+      <div class="section-tag">Gallery</div>
+      <div class="section-heading">Sold Vehicles</div>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:8px">A selection of vehicles we've successfully sold.</p>
+      <div id="soldCarouselFull"></div>
+    </div>
+    <footer class="site-footer">
+      <span class="footer-logo">SpeedBun</span>
+      <span>© 2024 Speed Bun Ltd. Birmingham, UK.</span>
+    </footer>
+  </div>
+
+  <!-- DETAIL PAGE -->
+  <div class="page" id="page-detail">
+    <div id="detailInner" style="display:flex;flex-direction:column;height:100%"></div>
+  </div>
+
+  <!-- ENQUIRY PAGE -->
+  <div class="page" id="page-enquiry">
+    <div class="enquiry-wrap">
+      <div class="section-tag">Get In Touch</div>
+      <div class="enq-title" id="enqSub">Make an Enquiry</div>
+      <p class="enq-sub">Interested in a vehicle? Fill in the form below and we'll get back to you as soon as possible.</p>
+      <div class="enq-form" id="enqForm">
+        <div class="enq-row">
+          <div class="mf"><label>Your Name *</label><input type="text" id="enqName" placeholder="John Smith"></div>
+          <div class="mf"><label>Email Address *</label><input type="email" id="enqEmail" placeholder="john@example.com"></div>
+        </div>
+        <div class="enq-row">
+          <div class="mf"><label>Phone Number</label><input type="tel" id="enqPhone" placeholder="+44 7700 900123"></div>
+          <div class="mf"><label>Vehicle of Interest</label>
+            <select id="carSelect"><option value="">Select a car...</option></select>
+          </div>
+        </div>
+        <div class="mf"><label>Message</label><textarea id="enqMsg" placeholder="Tell us what you're looking for..."></textarea></div>
+        <button class="enq-submit" onclick="submitEnquiry()">Send Enquiry</button>
+      </div>
+      <div class="enq-success" id="enqSuccess">
+        <div class="enq-success-icon">✓</div>
+        <div class="enq-success-title">Enquiry Sent!</div>
+        <p class="enq-success-text">Thank you for your enquiry. We'll be in touch shortly at admin@speedbun.com</p>
+        <button class="btn-fill" style="margin-top:20px" onclick="goPage('showroom')">Browse More Cars</button>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <span class="footer-logo">SpeedBun</span>
+      <span>© 2024 Speed Bun Ltd. Birmingham, UK.</span>
+    </footer>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div class="page" id="page-contact">
+    <div class="contact-wrap">
+      <div class="section-tag">Find Us</div>
+      <div class="section-heading" id="conSub">Contact SpeedBun</div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-card-title">Get In Touch</div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+            <span id="cPhone">07700 900123</span>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:admin@speedbun.com" id="cEmail" style="color:var(--blue-dark);text-decoration:none">admin@speedbun.com</a>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="cAddr">Birmingham, West Midlands, UK</span>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="cHours">Mon–Sat: 9am–6pm | Sun: 10am–4pm</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-title">Quick Enquiry</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="mf"><label>Name</label><input type="text" id="cqName" placeholder="Your name"></div>
+            <div class="mf"><label>Email</label><input type="email" id="cqEmail" placeholder="your@email.com"></div>
+            <div class="mf"><label>Message</label><textarea id="cqMsg" style="min-height:80px" placeholder="How can we help?"></textarea></div>
+            <button class="btn-fill" onclick="submitContactEnquiry()">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <span class="footer-logo">SpeedBun</span>
+      <span>© 2024 Speed Bun Ltd. Birmingham, UK.</span>
+    </footer>
+  </div>
+
+</div><!-- end page-wrap -->
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">&#215;</button>
+  <button class="lb-prev" onclick="lbGo(-1)">&#8249;</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-next" onclick="lbGo(1)">&#8250;</button>
+</div>
+
+<!-- ADMIN BAR -->
+<div class="admin-bar" id="adminBar">
+  <div class="a-badge">ADMIN</div>
+  <span style="font-weight:700;letter-spacing:0.05em" id="adminUsername">imranadmin</span>
+  <button class="a-btn" onclick="openSiteSettings()">&#9881; Site Settings</button>
+  <button class="a-btn" onclick="openAddCar()">+ Add Car</button>
+  <button class="a-btn" id="editBtn" onclick="toggleEdit()">&#9998; Enable Editing</button>
+  <button class="a-logout" onclick="doLogout()">Log Out</button>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="mbg" id="loginMbg">
+  <div class="modal" style="max-width:380px">
+    <button class="modal-close" onclick="closeModal('loginMbg')">&#215;</button>
+    <div class="modal-title">Admin Login</div>
+    <div class="modal-sub">Enter your credentials to manage the site</div>
+    <div class="modal-form">
+      <div class="mf"><label>Username</label><input type="text" id="uIn" placeholder="imranadmin" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="mf"><label>Password</label><input type="password" id="pIn" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="err-msg" id="loginErr">Invalid username or password.</div>
+      <button class="btn-fill" style="padding:13px" onclick="doLogin()">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT CAR MODAL -->
+<div class="mbg" id="addMbg">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('addMbg')">&#215;</button>
+    <div class="modal-title" id="addMbgTitle">Add Car</div>
+    <div class="modal-sub" id="addMbgSub">Add a new vehicle to the showroom</div>
+    <div class="modal-form">
+      <div class="modal-row">
+        <div class="mf"><label>Display Name *</label><input type="text" id="acName" placeholder="BMW M3 Competition"></div>
+        <div class="mf"><label>Make</label><input type="text" id="acMake" placeholder="BMW"></div>
+      </div>
+      <div class="modal-row">
+        <div class="mf"><label>Model</label><input type="text" id="acModel" placeholder="M3"></div>
+        <div class="mf"><label>Year</label><input type="text" id="acYear" placeholder="2022"></div>
+      </div>
+      <div class="modal-row">
+        <div class="mf"><label>Mileage</label><input type="text" id="acMiles" placeholder="18,400 mi"></div>
+        <div class="mf"><label>Price</label><input type="text" id="acPrice" placeholder="£14,995"></div>
+      </div>
+      <div class="modal-row">
+        <div class="mf"><label>Fuel Type</label><input type="text" id="acFuel" placeholder="Petrol"></div>
+        <div class="mf"><label>Transmission</label><input type="text" id="acTrans" placeholder="Automatic"></div>
+      </div>
+      <div class="modal-row">
+        <div class="mf"><label>Colour</label><input type="text" id="acColor" placeholder="Midnight Black"></div>
+        <div class="mf"><label>Horsepower</label><input type="text" id="acHp" placeholder="510"></div>
+      </div>
+      <div class="modal-row">
+        <div class="mf"><label>Seats</label><input type="text" id="acSeats" placeholder="5"></div>
+        <div class="mf"><label>Range (miles)</label><input type="text" id="acRange" placeholder="380"></div>
+      </div>
+      <div class="mf"><label>Description</label><textarea id="acDesc" style="min-height:80px" placeholder="Vehicle description..."></textarea></div>
+      <div style="border-top:1px solid var(--bg2);padding-top:14px;margin-top:4px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Social / Listing Links</div>
+        <div class="modal-row">
+          <div class="mf"><label>AutoTrader URL</label><input type="url" id="acAt" placeholder="https://autotrader.co.uk/..."></div>
+          <div class="mf"><label>Facebook URL</label><input type="url" id="acFb" placeholder="https://facebook.com/..."></div>
+        </div>
+        <div class="modal-row">
+          <div class="mf"><label>WhatsApp URL</label><input type="url" id="acWa" placeholder="https://wa.me/447700..."></div>
+          <div class="mf"><label>Instagram URL</label><input type="url" id="acIg" placeholder="https://instagram.com/..."></div>
+        </div>
+        <div class="mf"><label>TikTok URL</label><input type="url" id="acTt" placeholder="https://tiktok.com/@speedbun/video/..."></div>
+      </div>
+      <div style="border-top:1px solid var(--bg2);padding-top:14px;margin-top:4px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Images</div>
+        <div class="mf">
+          <label>Hero Image (upload)</label>
+          <input type="file" id="acHeroFile" accept="image/*" onchange="handleHeroUpload(event)">
+          <div class="upload-processing" id="uploadProcessing">Processing image...</div>
+          <img class="hero-preview" id="heroPreview" src="" alt="Preview">
+        </div>
+        <div class="mf">
+          <label>Gallery Images (upload multiple)</label>
+          <input type="file" id="acGalleryFiles" accept="image/*" multiple onchange="handleGalleryUpload(event)">
+          <div id="galleryPreviewRow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-fill" onclick="saveCar()">Save Car</button>
+        <button class="btn-outline" onclick="closeModal('addMbg')">Cancel</button>
+        <button class="btn-outline" id="deleteCarBtn" style="display:none;border-color:#e74c3c;color:#e74c3c" onclick="deleteCarConfirm()">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARK AS SOLD MODAL -->
+<div class="mbg" id="soldMbg">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('soldMbg')">&#215;</button>
+    <div class="modal-title">Mark as Sold</div>
+    <div class="modal-sub" id="soldMbgSub">Choose the photo to display in the Sold gallery</div>
+    <div class="sold-img-picker" id="soldImgPicker"></div>
+    <div class="modal-actions" style="margin-top:16px">
+      <button class="btn-fill" onclick="confirmMarkSold()">Confirm Sold</button>
+      <button class="btn-outline" onclick="closeModal('soldMbg')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SITE SETTINGS MODAL -->
+<div class="mbg" id="siteSettingsMbg">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('siteSettingsMbg')">&#215;</button>
+    <div class="modal-title">Site Settings</div>
+    <div class="modal-sub">All changes are saved to the server and apply to every device</div>
+    <div class="modal-form">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Social Links (sidebar &amp; product page)</div>
+      <div class="mf"><label>Facebook URL</label><input type="url" id="ssFb" placeholder="https://facebook.com/speedbun"></div>
+      <div class="mf"><label>AutoTrader URL</label><input type="url" id="ssAt" placeholder="https://autotrader.co.uk/..."></div>
+      <div class="mf"><label>WhatsApp URL</label><input type="url" id="ssWa" placeholder="https://wa.me/447700900123"></div>
+      <div class="mf"><label>Instagram URL</label><input type="url" id="ssIg" placeholder="https://instagram.com/speedbun"></div>
+      <div class="mf"><label>TikTok URL</label><input type="url" id="ssTt" placeholder="https://tiktok.com/@speedbun"></div>
+      <div style="border-top:1px solid var(--bg2);padding-top:14px;margin-top:4px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Admin Credentials</div>
+        <div class="modal-row">
+          <div class="mf"><label>New Username (leave blank to keep)</label><input type="text" id="ssNewUser" placeholder="imranadmin"></div>
+          <div class="mf"><label>New Password (leave blank to keep)</label><input type="password" id="ssNewPass" placeholder="••••••••"></div>
+        </div>
+      </div>
+      <button class="btn-fill" style="padding:13px;margin-top:8px" onclick="saveSiteSettings()">Save All Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- SAVE TOAST -->
+<div id="saveToast" style="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1a4d6b;color:#fff;padding:12px 24px;border-radius:10px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.25);transition:opacity 0.4s;max-width:90vw;text-align:center;opacity:0;pointer-events:none"></div>
+
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let cars = [];
+let soldCars = [];
+let siteSettings = { fb:'', at:'', wa:'', ig:'', tt:'' };
+let isAdmin = false;
+let editMode = false;
+let hi = 0; // hero index
+let autoTimer = null;
+let galOpen = false;
+let lbImgs = [], lbIdx = 0;
+let detCarouselImgs = [], detCarouselIdx = 0;
+let editingCarId = null;
+let pendingHeroDataUrl = null;
+let pendingGalleryUrls = [];
+let soldPickingCarId = null;
+let soldPickingImg = null;
+let soldCarouselIdx = 0;
+
+// ═══════════════════════════════════════════════════════════
+// API HELPERS
+// ═══════════════════════════════════════════════════════════
+async function api(method, path, body) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(path, opts);
+  return r.json();
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT — load all data from server
+// ═══════════════════════════════════════════════════════════
+async function initApp() {
+  try {
+    const [carsData, soldData, settings, authStatus, textData] = await Promise.all([
+      fetch('/api/cars').then(r => r.json()),
+      fetch('/api/cars/sold').then(r => r.json()),
+      fetch('/api/settings').then(r => r.json()),
+      fetch('/api/auth-status').then(r => r.json()),
+      fetch('/api/text').then(r => r.json())
+    ]);
+    cars = carsData || [];
+    soldCars = soldData || [];
+    Object.assign(siteSettings, settings);
+    if (authStatus.isAdmin) {
+      isAdmin = true;
+      document.getElementById('navLbl').textContent = authStatus.username || 'Admin';
+      document.getElementById('navLbl').classList.add('admin');
+      document.getElementById('navAv').textContent = (authStatus.username || 'A').charAt(0).toUpperCase();
+      document.getElementById('adminBar').classList.add('show');
+      document.getElementById('adminUsername').textContent = authStatus.username || 'Admin';
+    }
+    // Apply text edits
+    Object.entries(textData).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = val;
+    });
+    applySiteSettings();
+    buildHero();
+    renderShowroom();
+    renderFeatured();
+    renderSoldCarousel('soldCarouselHome', true);
+    renderSoldCarousel('soldCarouselFull', false);
+    fillSelect();
+    startAuto();
+    setTimeout(() => { fitHeroText(); checkReveal(document.getElementById('page-home')); }, 200);
+  } catch(e) {
+    console.error('Init error:', e);
+  }
+}
+
+function applySiteSettings() {
+  const map = { sbFb:'fb', sbAt:'at', sbWa:'wa', sbIg:'ig', sbTt:'tt' };
+  Object.entries(map).forEach(([elId, key]) => {
+    const el = document.getElementById(elId);
+    if (el) el.href = siteSettings[key] || '#';
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// HERO BUILDER
+// ═══════════════════════════════════════════════════════════
+function buildHero() {
+  const stage = document.getElementById('heroStage');
+  if (!stage) return;
+  if (!cars.length) { stage.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:18px">No cars in showroom yet</div>'; return; }
+  stage.innerHTML = cars.map((c, i) => `
+    <div class="hero-slide${i===0?' current':''}" id="hs-${i}">
+      <div class="hero-text-block">
+        <span class="hero-make"><span class="hero-make-inner" id="hm-${i}">${c.make||''}</span></span>
+        <span class="hero-bg-text"><span class="hero-bg-text-inner" id="hbt-${i}">${c.model||c.name||''}</span></span>
+      </div>
+      <div class="hero-car-box">
+        <img class="hero-car" id="hc-${i}" src="${c.hero_img||'/cars/car1-lamborghini.png'}" alt="${c.name}" onclick="openDetail(${c.id})">
+      </div>
+    </div>
+  `).join('');
+  // Build dots + nav
+  const ctas = document.getElementById('heroCtas');
+  // Remove old controls
+  document.querySelectorAll('.hero-controls').forEach(el => el.remove());
+  const ctrl = document.createElement('div');
+  ctrl.className = 'hero-controls';
+  ctrl.innerHTML = `
+    <button class="hero-nav" onclick="heroPrev()">&#8249;</button>
+    ${cars.map((_,i) => `<div class="hero-dot${i===0?' active':''}" id="hd-${i}" onclick="heroGoto(${i})"></div>`).join('')}
+    <button class="hero-nav" onclick="heroNext()">&#8250;</button>
+  `;
+  document.getElementById('homeHero').appendChild(ctrl);
+  hi = 0;
+  fitHeroText();
+  updateBtnColour(0);
+}
+
+function fitHeroText() {
+  cars.forEach((c, i) => {
+    const el = document.getElementById('hbt-' + i);
+    if (!el) return;
+    const text = c.model || c.name || '';
+    // Scale font to fit
+    const parent = el.parentElement;
+    if (!parent) return;
+    let fs = 18;
+    el.style.fontSize = fs + 'vw';
+    while (el.scrollWidth > window.innerWidth * 0.92 && fs > 4) {
+      fs -= 0.5;
+      el.style.fontSize = fs + 'vw';
+    }
+  });
+}
+
+function heroGoto(idx, dir) {
+  if (idx === hi) return;
+  const prev = hi;
+  const d = dir !== undefined ? dir : (idx > hi ? 1 : -1);
+  // Animate out
+  const prevSlide = document.getElementById('hs-' + prev);
+  const nextSlide = document.getElementById('hs-' + idx);
+  const prevCar = document.getElementById('hc-' + prev);
+  const nextCar = document.getElementById('hc-' + idx);
+  const prevMake = document.getElementById('hm-' + prev);
+  const nextMake = document.getElementById('hm-' + idx);
+  const prevBg = document.getElementById('hbt-' + prev);
+  const nextBg = document.getElementById('hbt-' + idx);
+  if (prevCar) { prevCar.className = 'hero-car ' + (d>0?'slide-out-left':'slide-out-right'); }
+  if (prevMake) prevMake.className = 'hero-make-inner exit-up';
+  if (prevBg) prevBg.className = 'hero-bg-text-inner exit-up';
+  setTimeout(() => {
+    if (prevSlide) prevSlide.classList.remove('current');
+    if (nextSlide) nextSlide.classList.add('current');
+    if (nextCar) { nextCar.className = 'hero-car ' + (d>0?'slide-in-right':'slide-in-left'); }
+    if (nextMake) { nextMake.className = ''; void nextMake.offsetWidth; nextMake.className = 'hero-make-inner enter-down'; }
+    if (nextBg) { nextBg.className = ''; void nextBg.offsetWidth; nextBg.className = 'hero-bg-text-inner enter-down'; }
+    document.querySelectorAll('.hero-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+    hi = idx;
+    updateBtnColour(idx);
+  }, 320);
+}
+
+function heroNext() { if (!cars.length) return; heroGoto((hi+1)%cars.length, 1); }
+function heroPrev() { if (!cars.length) return; heroGoto((hi-1+cars.length)%cars.length, -1); }
+function startAuto() { stopAuto(); if (cars.length > 1) autoTimer = setInterval(heroNext, 4500); }
+function stopAuto() { clearInterval(autoTimer); autoTimer = null; }
+function updateBtnColour(idx) {
+  const c = cars[idx]; if (!c) return;
+  const btn = document.querySelector('#heroCtas .btn-fill');
+  if (btn) { btn.style.background = c.accent_color||'var(--blue-deep)'; btn.style.borderColor = c.accent_color||'var(--blue-deep)'; }
+}
+
+// ═══════════════════════════════════════════════════════════
+// GALLERY PANEL (hero)
+// ═══════════════════════════════════════════════════════════
+function toggleGallery() {
+  if (galOpen) { closeGallery(); return; }
+  const c = cars[hi]; if (!c) return;
+  stopAuto();
+  const allImgs = [c.hero_img, ...(c.gallery_imgs||[])].filter(Boolean);
+  document.getElementById('gpRow').innerHTML = allImgs.map((img, idx) => `
+    <div class="gp-thumb" onclick="openLightbox(${hi},${idx})">
+      <img src="${img}" loading="lazy" alt="photo ${idx+1}">
+    </div>`).join('');
+  document.getElementById('galleryPanel').classList.add('open');
+  document.getElementById('heroCtas').classList.add('hidden');
+  galOpen = true;
+}
+function closeGallery() {
+  document.getElementById('galleryPanel').classList.remove('open');
+  document.getElementById('heroCtas').classList.remove('hidden');
+  galOpen = false;
+  startAuto();
+}
+function openCurrentDetail() { if (cars[hi]) openDetail(cars[hi].id); }
+
+// ═══════════════════════════════════════════════════════════
+// LIGHTBOX
+// ═══════════════════════════════════════════════════════════
+function openLightbox(carIdx, imgIdx) {
+  const c = cars[carIdx]; if (!c) return;
+  lbImgs = [c.hero_img, ...(c.gallery_imgs||[])].filter(Boolean);
+  lbIdx = imgIdx;
+  document.getElementById('lbImg').src = lbImgs[lbIdx];
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+function lbGo(d) { lbIdx = (lbIdx+d+lbImgs.length)%lbImgs.length; document.getElementById('lbImg').src = lbImgs[lbIdx]; }
+document.getElementById('lightbox').addEventListener('click', function(e){ if(e.target===this) closeLightbox(); });
+
+// ═══════════════════════════════════════════════════════════
+// FEATURED GRID
+// ═══════════════════════════════════════════════════════════
+function renderFeatured() {
+  const grid = document.getElementById('featuredGrid'); if (!grid) return;
+  const featured = cars.slice(0, 3);
+  grid.innerHTML = featured.map(c => `
+    <div class="feat-card reveal" onclick="openDetail(${c.id})">
+      <div class="feat-img"><img src="${c.hero_img||''}" alt="${c.name}" loading="lazy"></div>
+      <div class="feat-body">
+        <div class="feat-name">${c.name}</div>
+        <div class="feat-meta"><span>&#128197; ${c.year}</span><span>&#128739; ${c.miles}</span></div>
+        <div class="feat-price">${c.price}</div>
+      </div>
+    </div>`).join('') || '<p style="color:var(--text-muted);font-size:14px">No cars available yet.</p>';
+  checkReveal(document.getElementById('page-home'));
+}
+
+// ═══════════════════════════════════════════════════════════
+// SHOWROOM GRID
+// ═══════════════════════════════════════════════════════════
+const ccIdxMap = {};
+function renderShowroom() {
+  const grid = document.getElementById('carGrid'); if (!grid) return;
+  if (!cars.length) { grid.innerHTML = '<p style="padding:40px;color:var(--text-muted)">No cars in showroom yet.</p>'; return; }
+  grid.innerHTML = cars.map(c => `
+    <div class="cc" onclick="openDetail(${c.id})" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)">
+      <div class="cc-img-wrap" id="ccw-${c.id}">
+        <img src="${c.hero_img||''}" alt="${c.name}" id="cci-${c.id}" loading="lazy">
+        <button class="cc-img-nav cc-img-prev" onclick="event.stopPropagation();ccNav(${c.id},-1)">&#8249;</button>
+        <button class="cc-img-nav cc-img-next" onclick="event.stopPropagation();ccNav(${c.id},1)">&#8250;</button>
+        <div class="cc-photo-badge">&#128247; ${(c.gallery_imgs||[]).length+1}</div>
+      </div>
+      <div class="cc-body">
+        <div class="cc-name">${c.name}</div>
+        <div class="cc-meta"><span>&#128197; ${c.year}</span><span>&#128739; ${c.miles}</span><span>&#9981; ${c.fuel}</span></div>
+        <div class="cc-price">${c.price}</div>
+        ${isAdmin ? `<div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn-outline" style="flex:1;padding:7px;font-size:11px" onclick="event.stopPropagation();openEditCar(${c.id})">&#9998; Edit</button>
+          <button class="btn-outline" style="flex:1;padding:7px;font-size:11px;border-color:#e67e22;color:#e67e22" onclick="event.stopPropagation();openMarkSold(${c.id})">Mark Sold</button>
+        </div>` : ''}
+      </div>
+    </div>`).join('');
+}
+function tiltCard(e, card) {
+  const r = card.getBoundingClientRect();
+  const rotY = ((e.clientX-r.left)/r.width-0.5)*14;
+  const rotX = -((e.clientY-r.top)/r.height-0.5)*10;
+  card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(8px)`;
+}
+function resetTilt(card) { card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateZ(0)'; }
+function ccNav(id, dir) {
+  const c = cars.find(x=>x.id===id); if(!c) return;
+  if (ccIdxMap[id]===undefined) ccIdxMap[id]=-1;
+  ccIdxMap[id]+=dir;
+  const allImgs = [c.hero_img,...(c.gallery_imgs||[])].filter(Boolean);
+  if (ccIdxMap[id]<0) ccIdxMap[id]=allImgs.length-1;
+  if (ccIdxMap[id]>=allImgs.length) ccIdxMap[id]=0;
+  const img = document.getElementById('cci-'+id);
+  if (img) img.src = allImgs[ccIdxMap[id]];
+}
+
+// ═══════════════════════════════════════════════════════════
+// SOLD CAROUSEL
+// ═══════════════════════════════════════════════════════════
+function renderSoldCarousel(containerId, compact) {
+  const container = document.getElementById(containerId); if (!container) return;
+  if (!soldCars.length) {
+    container.innerHTML = '<div class="sold-empty">No sold vehicles yet.</div>';
+    return;
+  }
+  const trackId = containerId + '_track';
+  const dotsId = containerId + '_dots';
+  container.innerHTML = `
+    <div class="sold-carousel-wrap">
+      <div class="sold-carousel-track" id="${trackId}">
+        ${soldCars.map(c => {
+          const img = c.sold_img || c.hero_img || '';
+          return `<div class="sold-card">
+            <div style="position:relative">
+              <img class="sold-card-img" src="${img}" alt="${c.name}" loading="lazy">
+              <div class="sold-stamp">SOLD</div>
+            </div>
+            <div class="sold-card-body">
+              <div class="sold-card-name">${c.name}</div>
+              <div class="sold-card-year">${c.year} · ${c.miles}</div>
+              ${isAdmin ? `<button class="btn-outline" style="margin-top:8px;padding:5px 10px;font-size:11px;width:100%" onclick="unmarkSold(${c.id})">&#8617; Relist</button>` : ''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="sold-nav-row">
+      <button class="sold-nav-btn" onclick="soldNav('${containerId}',-1)">&#8249;</button>
+      <div class="sold-dots" id="${dotsId}">
+        ${soldCars.map((_,i)=>`<div class="sold-dot${i===0?' active':''}" onclick="soldGoto('${containerId}',${i})"></div>`).join('')}
+      </div>
+      <button class="sold-nav-btn" onclick="soldNav('${containerId}',1)">&#8250;</button>
+    </div>
+  `;
+  container._idx = 0;
+}
+
+function soldNav(containerId, dir) {
+  const container = document.getElementById(containerId); if (!container) return;
+  const idx = (container._idx || 0) + dir;
+  soldGoto(containerId, Math.max(0, Math.min(idx, soldCars.length-1)));
+}
+
+function soldGoto(containerId, idx) {
+  const container = document.getElementById(containerId); if (!container) return;
+  const track = document.getElementById(containerId + '_track'); if (!track) return;
+  const card = track.querySelector('.sold-card');
+  if (!card) return;
+  const cardW = card.offsetWidth + 20;
+  const maxIdx = Math.max(0, soldCars.length - Math.floor(track.parentElement.offsetWidth / cardW));
+  idx = Math.max(0, Math.min(idx, maxIdx));
+  track.style.transform = `translateX(-${idx * cardW}px)`;
+  container._idx = idx;
+  const dots = document.getElementById(containerId + '_dots');
+  if (dots) dots.querySelectorAll('.sold-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+}
+
+// ═══════════════════════════════════════════════════════════
+// DETAIL PAGE
+// ═══════════════════════════════════════════════════════════
+function openDetail(id) {
+  const c = cars.find(x=>x.id===id); if (!c) return;
+  const allImgs = [c.hero_img,...(c.gallery_imgs||[])].filter(Boolean);
+  detCarouselImgs = allImgs; detCarouselIdx = 0;
+
+  const specRows = [
+    ['Year',c.year],['Mileage',c.miles],['Fuel',c.fuel],
+    ['Transmission',c.trans],['Colour',c.color],
+    ['Horsepower',c.hp+' hp'],['Seats',c.seats],['Range',c.car_range+' mi']
+  ].map(([l,v])=>`<div class="det-spec-row"><span class="det-spec-lbl">${l}</span><span class="det-spec-val">${v||'—'}</span></div>`).join('');
+
+  const carouselSlides = allImgs.map((img,i)=>`
+    <div class="det-carousel-slide${i===0?' active':''}" onclick="detCarouselGoto(${i})" id="dcs-${i}">
+      <img src="${img}" loading="lazy" alt="${c.name} photo ${i+1}">
+    </div>`).join('');
+
+  const dots = allImgs.map((_,i)=>`<div class="det-car-dot${i===0?' active':''}" onclick="detCarouselGoto(${i})" id="dcd-${i}"></div>`).join('');
+
+  // Social buttons
+  const socials = [
+    c.fb_url && `<a class="det-side-soc-btn fb" href="${c.fb_url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>`,
+    c.at_url && `<a class="det-side-soc-btn at" href="${c.at_url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>AutoTrader</a>`,
+    c.wa_url && `<a class="det-side-soc-btn wa" href="${c.wa_url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp</a>`,
+    c.ig_url && `<a class="det-side-soc-btn ig" href="${c.ig_url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</a>`,
+    c.tt_url && `<a class="det-side-soc-btn tt" href="${c.tt_url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>TikTok</a>`
+  ].filter(Boolean).join('');
+
+  document.getElementById('detailInner').innerHTML = `
+    <div class="det-back-bar">
+      <button class="det-back" onclick="goPage('showroom')">&#8249; Back</button>
+      <span class="det-car-name">${c.name}</span>
+      <span class="det-price-tag">${c.price}</span>
+    </div>
+    <div class="det-scroll-body">
+      <div class="det-main-layout">
+        <div class="det-hero-area" id="detHeroArea">
+          <div class="det-hero-bg-text">${(c.name||'').toUpperCase()}</div>
+          <img class="det-hero-car-img" id="detHeroCarImg" src="${c.hero_img||''}" alt="${c.name}">
+          <img class="det-hero-overlay-img" id="detHeroOverlay" src="" alt="">
+          <div class="det-hero-overlay-gradient" id="detHeroGrad"></div>
+          <button class="det-overlay-close" id="detOverlayClose" onclick="detClearOverlay()">&#215;</button>
+        </div>
+        <div class="det-specs-panel">
+          <div class="det-specs-panel-title">Specs</div>
+          ${specRows}
+          <div class="det-price-panel">
+            <div class="det-price-panel-label">Price</div>
+            <div class="det-price-panel-val">${c.price}</div>
+          </div>
+          <button class="det-enquire-btn" onclick="goPage('enquiry')">Enquire</button>
+          ${isAdmin ? `<div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn-outline" style="flex:1;padding:9px;font-size:12px" onclick="openEditCar(${c.id})">&#9998; Edit</button>
+            <button class="btn-outline" style="flex:1;padding:9px;font-size:12px;border-color:#e67e22;color:#e67e22" onclick="openMarkSold(${c.id})">Mark Sold</button>
+          </div>` : ''}
+          <div class="det-side-socials">
+            <div class="det-side-social-lbl">Find This Car</div>
+            ${socials || '<span style="font-size:12px;color:var(--text-muted)">No links added</span>'}
+          </div>
+        </div>
+        <div class="det-carousel-area">
+          <div class="det-carousel-track-wrap">
+            <div class="det-carousel-track" id="detCarTrack">${carouselSlides}</div>
+          </div>
+          <div class="det-carousel-nav">
+            <button class="det-car-nav-btn" onclick="detCarouselNav(-1)">&#8249;</button>
+            <div class="det-carousel-dots" id="detCarDots">${dots}</div>
+            <button class="det-car-nav-btn" onclick="detCarouselNav(1)">&#8250;</button>
+          </div>
+        </div>
+      </div>
+      <div class="det-desc-section">
+        <div class="det-desc-section-title">About This Car</div>
+        <p class="det-desc-text" id="dDesc">${c.desc||'Contact us for more details.'}</p>
+        <button class="det-desc-enquire-btn" onclick="goPage('enquiry')">Make an Enquiry</button>
+      </div>
+    </div>`;
+  stopAuto();
+  showPage('detail');
+  setTab('');
+  document.getElementById('socialBar').style.display = 'none';
+}
+
+function detCarouselGoto(idx) {
+  detCarouselIdx = idx;
+  const track = document.getElementById('detCarTrack'); if (!track) return;
+  const slide = document.getElementById('dcs-0'); if (!slide) return;
+  const w = slide.offsetWidth + 10;
+  const visible = Math.floor(track.parentElement.offsetWidth / w);
+  const offset = Math.max(0, idx - Math.floor(visible/2)) * w;
+  track.style.transform = `translateX(-${offset}px)`;
+  document.querySelectorAll('.det-carousel-slide').forEach((s,i) => s.classList.toggle('active',i===idx));
+  document.querySelectorAll('.det-car-dot').forEach((d,i) => d.classList.toggle('active',i===idx));
+  // Show overlay
+  const img = detCarouselImgs[idx];
+  if (idx > 0 && img) {
+    const overlay = document.getElementById('detHeroOverlay');
+    const grad = document.getElementById('detHeroGrad');
+    const area = document.getElementById('detHeroArea');
+    if (overlay) { overlay.src = img; overlay.classList.add('visible'); }
+    if (grad) grad.classList.add('visible');
+    if (area) area.classList.add('overlay-active');
+  } else {
+    detClearOverlay();
+  }
+}
+function detCarouselNav(dir) { detCarouselGoto(Math.max(0,Math.min(detCarouselIdx+dir,detCarouselImgs.length-1))); }
+function detClearOverlay() {
+  const overlay = document.getElementById('detHeroOverlay');
+  const grad = document.getElementById('detHeroGrad');
+  const area = document.getElementById('detHeroArea');
+  if (overlay) { overlay.classList.remove('visible'); overlay.src=''; }
+  if (grad) grad.classList.remove('visible');
+  if (area) area.classList.remove('overlay-active');
+  document.querySelectorAll('.det-carousel-slide').forEach((s,i) => s.classList.toggle('active',i===0));
+  document.querySelectorAll('.det-car-dot').forEach((d,i) => d.classList.toggle('active',i===0));
+  detCarouselIdx = 0;
+}
+
+// ═══════════════════════════════════════════════════════════
+// ROUTING
+// ═══════════════════════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-'+name);
+  if (pg) { pg.classList.add('active'); pg.scrollTop = 0; setTimeout(()=>checkReveal(pg),50); }
+}
+function setTab(name) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const t = document.getElementById('t-'+name);
+  if (t) t.classList.add('active');
+}
+function goHome() {
+  showPage('home'); setTab('home');
+  document.getElementById('socialBar').style.display = '';
+  closeGallery(); startAuto();
+}
+function goPage(name) {
+  stopAuto(); closeGallery();
+  showPage(name); setTab(name);
+  document.getElementById('socialBar').style.display = 'none';
+  if (name==='showroom') renderShowroom();
+  if (name==='enquiry') fillSelect();
+  if (name==='sold') { renderSoldCarousel('soldCarouselFull', false); }
+}
+
+// ═══════════════════════════════════════════════════════════
+// MOBILE MENU
+// ═══════════════════════════════════════════════════════════
+function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ═══════════════════════════════════════════════════════════
+// SCROLL REVEAL
+// ═══════════════════════════════════════════════════════════
+function checkReveal(container) {
+  if (!container) return;
+  const els = container.querySelectorAll('.reveal');
+  els.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) el.classList.add('visible');
+  });
+}
+document.querySelectorAll('.page').forEach(pg => {
+  pg.addEventListener('scroll', () => checkReveal(pg));
+});
+
+// ═══════════════════════════════════════════════════════════
+// ENQUIRY FORM
+// ═══════════════════════════════════════════════════════════
+function fillSelect() {
+  const sel = document.getElementById('carSelect'); if (!sel) return;
+  sel.innerHTML = '<option value="">Select a car...</option>';
+  cars.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.id; o.textContent = c.name + ' — ' + c.price;
+    sel.appendChild(o);
+  });
+}
+
+async function submitEnquiry() {
+  const name = document.getElementById('enqName').value.trim();
+  const email = document.getElementById('enqEmail').value.trim();
+  const phone = document.getElementById('enqPhone').value.trim();
+  const carId = document.getElementById('carSelect').value;
+  const carName = carId ? cars.find(c=>c.id==carId)?.name : '';
+  const message = document.getElementById('enqMsg').value.trim();
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+  try {
+    await api('POST', '/api/enquiry', { name, email, phone, car_id: carId, car_name: carName, message });
+    document.getElementById('enqForm').style.display = 'none';
+    document.getElementById('enqSuccess').style.display = 'block';
+  } catch(e) {
+    alert('There was an error sending your enquiry. Please try again.');
+  }
+}
+
+async function submitContactEnquiry() {
+  const name = document.getElementById('cqName').value.trim();
+  const email = document.getElementById('cqEmail').value.trim();
+  const message = document.getElementById('cqMsg').value.trim();
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+  try {
+    await api('POST', '/api/enquiry', { name, email, message });
+    alert('Message sent! We\'ll be in touch shortly.');
+    document.getElementById('cqName').value = '';
+    document.getElementById('cqEmail').value = '';
+    document.getElementById('cqMsg').value = '';
+  } catch(e) {
+    alert('There was an error. Please try again.');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════════
+function openLogin() { document.getElementById('loginErr').style.display='none'; document.getElementById('loginMbg').classList.add('open'); setTimeout(()=>document.getElementById('uIn').focus(),100); }
+
+async function doLogin() {
+  const u = document.getElementById('uIn').value.trim();
+  const p = document.getElementById('pIn').value;
+  try {
+    const r = await api('POST', '/api/login', { username: u, password: p });
+    if (r.ok) {
+      isAdmin = true;
+      document.getElementById('loginMbg').classList.remove('open');
+      document.getElementById('navLbl').textContent = r.username;
+      document.getElementById('navLbl').classList.add('admin');
+      document.getElementById('navAv').textContent = r.username.charAt(0).toUpperCase();
+      document.getElementById('adminBar').classList.add('show');
+      document.getElementById('adminUsername').textContent = r.username;
+      document.getElementById('uIn').value = '';
+      document.getElementById('pIn').value = '';
+      renderShowroom();
+    } else {
+      document.getElementById('loginErr').style.display = 'block';
+      document.getElementById('pIn').value = '';
+    }
+  } catch(e) {
+    document.getElementById('loginErr').style.display = 'block';
+  }
+}
+
+async function doLogout() {
+  await api('POST', '/api/logout');
+  isAdmin = false; editMode = false;
+  document.getElementById('navLbl').textContent = 'My Account';
+  document.getElementById('navLbl').classList.remove('admin');
+  document.getElementById('navAv').innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
+  document.getElementById('adminBar').classList.remove('show');
+  document.querySelectorAll('[contenteditable="true"]').forEach(el=>el.removeAttribute('contenteditable'));
+  document.getElementById('editBtn').textContent = '✎ Enable Editing';
+  document.getElementById('editBtn').classList.remove('active');
+  renderShowroom();
+}
+
+// ═══════════════════════════════════════════════════════════
+// EDIT MODE
+// ═══════════════════════════════════════════════════════════
+const editableIds = ['swSub','enqSub','conSub','cPhone','cEmail','cAddr','cHours','aboutHeading','aboutText','reviewsHeading','rev1text','rev1name','rev2text','rev2name','rev3text','rev3name','statCars','statCustomers','statYears'];
+
+async function toggleEdit() {
+  editMode = !editMode;
+  editableIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.contentEditable = editMode ? 'true' : 'false';
+  });
+  const btn = document.getElementById('editBtn');
+  btn.textContent = editMode ? '💾 Save Text Edits' : '✎ Enable Editing';
+  btn.classList.toggle('active', editMode);
+  if (!editMode) {
+    // Save text to server
+    const textData = {};
+    editableIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) textData[id] = el.innerHTML;
+    });
+    await api('POST', '/api/text', textData);
+    showToast('✓ Text saved — visible on all devices');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// ADD / EDIT CAR
+// ═══════════════════════════════════════════════════════════
+function openAddCar() {
+  editingCarId = null; pendingHeroDataUrl = null; pendingGalleryUrls = [];
+  document.getElementById('deleteCarBtn').style.display = 'none';
+  document.getElementById('addMbgTitle').textContent = 'Add Car';
+  document.getElementById('addMbgSub').textContent = 'Add a new vehicle to the showroom';
+  ['acName','acMake','acModel','acYear','acMiles','acPrice','acFuel','acHp','acSeats','acTrans','acColor','acRange','acAt','acFb','acWa','acIg','acTt','acDesc'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  const prev = document.getElementById('heroPreview');
+  if (prev) { prev.style.display='none'; prev.src=''; }
+  document.getElementById('galleryPreviewRow').innerHTML = '';
+  document.getElementById('addMbg').classList.add('open');
+}
+
+function openEditCar(id) {
+  const c = cars.find(x=>x.id===id); if (!c) return;
+  editingCarId = id; pendingHeroDataUrl = null; pendingGalleryUrls = [];
+  document.getElementById('deleteCarBtn').style.display = 'block';
+  document.getElementById('addMbgTitle').textContent = 'Edit Car';
+  document.getElementById('addMbgSub').textContent = 'Update details for ' + c.name;
+  const fields = { acName:c.name, acMake:c.make, acModel:c.model, acYear:c.year, acMiles:c.miles, acPrice:c.price, acFuel:c.fuel, acHp:c.hp, acSeats:c.seats, acTrans:c.trans, acColor:c.color, acRange:c.car_range, acAt:c.at_url||'', acFb:c.fb_url||'', acWa:c.wa_url||'', acIg:c.ig_url||'', acTt:c.tt_url||'', acDesc:c.desc||'' };
+  Object.entries(fields).forEach(([id,val]) => { const el=document.getElementById(id); if(el) el.value=val||''; });
+  const prev = document.getElementById('heroPreview');
+  if (prev) { prev.src=c.hero_img||''; prev.style.display=c.hero_img?'block':'none'; }
+  // Show existing gallery
+  const row = document.getElementById('galleryPreviewRow');
+  row.innerHTML = (c.gallery_imgs||[]).map((img,i)=>`<img src="${img}" style="width:60px;height:45px;object-fit:cover;border-radius:6px;cursor:pointer" title="Click to remove" onclick="removeGalleryImg(${i})">`).join('');
+  pendingGalleryUrls = [...(c.gallery_imgs||[])];
+  document.getElementById('addMbg').classList.add('open');
+}
+
+function removeGalleryImg(idx) {
+  pendingGalleryUrls.splice(idx, 1);
+  const row = document.getElementById('galleryPreviewRow');
+  row.innerHTML = pendingGalleryUrls.map((img,i)=>`<img src="${img}" style="width:60px;height:45px;object-fit:cover;border-radius:6px;cursor:pointer" title="Click to remove" onclick="removeGalleryImg(${i})">`).join('');
+}
+
+function deleteCarConfirm() {
+  if (!confirm('Remove this car from the showroom?')) return;
+  api('DELETE', '/api/cars/'+editingCarId).then(() => {
+    cars = cars.filter(c=>c.id!==editingCarId);
+    closeModal('addMbg');
+    goPage('showroom');
+    buildHero(); renderShowroom(); renderFeatured();
+    showToast('Car removed');
+  });
+}
+
+async function saveCar() {
+  const g = id => { const el=document.getElementById(id); return el?el.value.trim():''; };
+  const body = {
+    name: g('acName')||'New Car', make: (g('acMake')||'BRAND').toUpperCase(),
+    model: (g('acModel')||'MODEL').toUpperCase(), year: g('acYear')||'2024',
+    miles: g('acMiles')||'0 mi', price: g('acPrice')||'POA',
+    fuel: g('acFuel')||'Petrol', trans: g('acTrans')||'Manual',
+    color: g('acColor')||'TBC', hp: g('acHp')||'N/A',
+    seats: g('acSeats')||'5', car_range: g('acRange')||'N/A',
+    at_url: g('acAt'), fb_url: g('acFb'), wa_url: g('acWa'),
+    ig_url: g('acIg'), tt_url: g('acTt'), desc: g('acDesc')||'',
+    hero_img: pendingHeroDataUrl || (editingCarId ? cars.find(c=>c.id===editingCarId)?.hero_img : '') || '',
+    gallery_imgs: pendingGalleryUrls,
+    accent_color: '#1a4d6b'
+  };
+
+  // Upload hero image if it's a data URL
+  if (pendingHeroDataUrl && pendingHeroDataUrl.startsWith('data:')) {
+    try {
+      const blob = dataUrlToBlob(pendingHeroDataUrl);
+      const fd = new FormData(); fd.append('image', blob, 'hero.png');
+      const r = await fetch('/api/upload', { method:'POST', body:fd });
+      const j = await r.json();
+      if (j.url) body.hero_img = j.url;
+    } catch(e) { console.warn('Hero upload failed, using data URL'); }
+  }
+
+  // Upload any new gallery data URLs
+  const newGallery = [];
+  for (const url of pendingGalleryUrls) {
+    if (url.startsWith('data:')) {
+      try {
+        const blob = dataUrlToBlob(url);
+        const fd = new FormData(); fd.append('image', blob, 'gallery.png');
+        const r = await fetch('/api/upload', { method:'POST', body:fd });
+        const j = await r.json();
+        newGallery.push(j.url || url);
+      } catch(e) { newGallery.push(url); }
+    } else {
+      newGallery.push(url);
+    }
+  }
+  body.gallery_imgs = newGallery;
+
+  let saved;
+  if (editingCarId) {
+    saved = await api('PUT', '/api/cars/'+editingCarId, body);
+    const idx = cars.findIndex(c=>c.id===editingCarId);
+    if (idx>=0) cars[idx] = saved;
+  } else {
+    saved = await api('POST', '/api/cars', body);
+    cars.push(saved);
+  }
+  closeModal('addMbg');
+  buildHero(); renderShowroom(); renderFeatured();
+  showToast('✓ Car saved — visible on all devices');
+}
+
+function dataUrlToBlob(dataUrl) {
+  const arr = dataUrl.split(',');
+  const mime = arr[0].match(/:(.*?);/)[1];
+  const bstr = atob(arr[1]);
+  let n = bstr.length;
+  const u8arr = new Uint8Array(n);
+  while(n--) u8arr[n] = bstr.charCodeAt(n);
+  return new Blob([u8arr], { type: mime });
+}
+
+// ═══════════════════════════════════════════════════════════
+// MARK AS SOLD
+// ═══════════════════════════════════════════════════════════
+function openMarkSold(id) {
+  const c = cars.find(x=>x.id===id); if (!c) return;
+  soldPickingCarId = id; soldPickingImg = c.hero_img||'';
+  document.getElementById('soldMbgSub').textContent = 'Choose the photo for "' + c.name + '" in the Sold gallery';
+  const allImgs = [c.hero_img,...(c.gallery_imgs||[])].filter(Boolean);
+  const picker = document.getElementById('soldImgPicker');
+  picker.innerHTML = allImgs.map((img,i)=>`
+    <div class="sold-img-opt${i===0?' selected':''}" onclick="selectSoldImg(this,'${img}')">
+      <img src="${img}" alt="option ${i+1}" loading="lazy">
+    </div>`).join('');
+  soldPickingImg = allImgs[0]||'';
+  document.getElementById('soldMbg').classList.add('open');
+}
+
+function selectSoldImg(el, img) {
+  document.querySelectorAll('.sold-img-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  soldPickingImg = img;
+}
+
+async function confirmMarkSold() {
+  if (!soldPickingCarId) return;
+  await api('POST', '/api/cars/'+soldPickingCarId+'/sold', { sold_img: soldPickingImg });
+  const car = cars.find(c=>c.id===soldPickingCarId);
+  if (car) { car.is_sold = 1; car.sold_img = soldPickingImg; soldCars.unshift({...car}); cars = cars.filter(c=>c.id!==soldPickingCarId); }
+  closeModal('soldMbg');
+  buildHero(); renderShowroom(); renderFeatured();
+  renderSoldCarousel('soldCarouselHome', true);
+  renderSoldCarousel('soldCarouselFull', false);
+  showToast('✓ Car marked as sold');
+}
+
+async function unmarkSold(id) {
+  if (!confirm('Move this car back to the active showroom?')) return;
+  await api('POST', '/api/cars/'+id+'/unsold');
+  const car = soldCars.find(c=>c.id===id);
+  if (car) { car.is_sold = 0; cars.push(car); soldCars = soldCars.filter(c=>c.id!==id); }
+  buildHero(); renderShowroom(); renderFeatured();
+  renderSoldCarousel('soldCarouselHome', true);
+  renderSoldCarousel('soldCarouselFull', false);
+  showToast('✓ Car relisted');
+}
+
+// ═══════════════════════════════════════════════════════════
+// SITE SETTINGS
+// ═══════════════════════════════════════════════════════════
+function openSiteSettings() {
+  document.getElementById('ssFb').value = siteSettings.fb||'';
+  document.getElementById('ssAt').value = siteSettings.at||'';
+  document.getElementById('ssWa').value = siteSettings.wa||'';
+  document.getElementById('ssIg').value = siteSettings.ig||'';
+  document.getElementById('ssTt').value = siteSettings.tt||'';
+  document.getElementById('ssNewUser').value = '';
+  document.getElementById('ssNewPass').value = '';
+  document.getElementById('siteSettingsMbg').classList.add('open');
+}
+
+async function saveSiteSettings() {
+  const body = {
+    fb: document.getElementById('ssFb').value.trim(),
+    at: document.getElementById('ssAt').value.trim(),
+    wa: document.getElementById('ssWa').value.trim(),
+    ig: document.getElementById('ssIg').value.trim(),
+    tt: document.getElementById('ssTt').value.trim(),
+    new_username: document.getElementById('ssNewUser').value.trim(),
+    new_password: document.getElementById('ssNewPass').value.trim()
+  };
+  await api('POST', '/api/settings', body);
+  Object.assign(siteSettings, { fb:body.fb, at:body.at, wa:body.wa, ig:body.ig, tt:body.tt });
+  applySiteSettings();
+  closeModal('siteSettingsMbg');
+  showToast('✓ Settings saved — applied on all devices');
+}
+
+// ═══════════════════════════════════════════════════════════
+// IMAGE UPLOAD HANDLERS
+// ═══════════════════════════════════════════════════════════
+function handleHeroUpload(event) {
+  const file = event.target.files[0]; if (!file) return;
+  document.getElementById('uploadProcessing').style.display = 'block';
+  document.getElementById('heroPreview').style.display = 'none';
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    removeBackground(e.target.result, function(clean) {
+      pendingHeroDataUrl = clean;
+      const prev = document.getElementById('heroPreview');
+      prev.src = clean; prev.style.display = 'block';
+      document.getElementById('uploadProcessing').style.display = 'none';
+    });
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleGalleryUpload(event) {
+  const files = Array.from(event.target.files);
+  const row = document.getElementById('galleryPreviewRow');
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      pendingGalleryUrls.push(e.target.result);
+      const idx = pendingGalleryUrls.length - 1;
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.style.cssText = 'width:60px;height:45px;object-fit:cover;border-radius:6px;cursor:pointer';
+      img.title = 'Click to remove';
+      img.onclick = () => removeGalleryImg(idx);
+      row.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function removeBackground(dataUrl, callback) {
+  const img = new Image();
+  img.onload = function() {
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width; canvas.height = img.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+    const corners = [[0,0],[img.width-1,0],[0,img.height-1],[img.width-1,img.height-1],[Math.floor(img.width/2),0],[0,Math.floor(img.height/2)],[img.width-1,Math.floor(img.height/2)]];
+    let bgR=0,bgG=0,bgB=0,cnt=0;
+    corners.forEach(([cx,cy])=>{ const i=(cy*img.width+cx)*4; bgR+=data[i];bgG+=data[i+1];bgB+=data[i+2];cnt++; });
+    bgR=Math.round(bgR/cnt);bgG=Math.round(bgG/cnt);bgB=Math.round(bgB/cnt);
+    const tol=42;
+    function isBg(r,g,b){return Math.abs(r-bgR)<tol&&Math.abs(g-bgG)<tol&&Math.abs(b-bgB)<tol;}
+    const visited=new Uint8Array(img.width*img.height);
+    const queue=[];
+    for(let x=0;x<img.width;x++){queue.push([x,0]);queue.push([x,img.height-1]);}
+    for(let y=1;y<img.height-1;y++){queue.push([0,y]);queue.push([img.width-1,y]);}
+    while(queue.length){
+      const [x,y]=queue.pop();
+      if(x<0||x>=img.width||y<0||y>=img.height)continue;
+      const idx2=y*img.width+x;
+      if(visited[idx2])continue;
+      visited[idx2]=1;
+      const i=idx2*4;
+      if(isBg(data[i],data[i+1],data[i+2])){data[i+3]=0;queue.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]);}
+    }
+    ctx.putImageData(imageData,0,0);
+    callback(canvas.toDataURL('image/png'));
+  };
+  img.src = dataUrl;
+}
+
+// ═══════════════════════════════════════════════════════════
+// MODAL HELPERS
+// ═══════════════════════════════════════════════════════════
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.mbg').forEach(mbg => {
+  mbg.addEventListener('click', function(e) { if (e.target===this) this.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('saveToast');
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>{ t.style.opacity='0'; }, 3500);
+}
+
+// ═══════════════════════════════════════════════════════════
+// RESIZE
+// ═══════════════════════════════════════════════════════════
+window.addEventListener('resize', fitHeroText);
+
+// ═══════════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════════
+initApp();
+</script>
+</body>
+</html>
